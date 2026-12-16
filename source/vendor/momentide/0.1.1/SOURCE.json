@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/HappySeashell/momentide",
+  "version": "0.1.1",
+  "commit": "3e430eb76f76222ded2053c80ca0d0d1d2a29a26",
+  "sha256": {
+    "artitalk.min.js": "aa571b89532e7821fb8d83575015d5a1dbbeffaa3c7777f7db4cb502ea7b62db",
+    "artitalk.min.css": "327d6ad9354e7e1f776454c1cf7f4d9b08e52d4501211cba00d7aa45f0324c13"
+  }
+}

@@ -1,7 +1,6 @@
 # Hexo migration record
 
-This repository is being restored locally before any remote repository or
-GitHub Pages deployment is created.
+The site uses pnpm 12.29.0. The NexT submodule retains its own npm workflow.
 
 ## Legacy baseline
 
@@ -26,16 +25,19 @@ until the locally upgraded site has been reviewed and explicitly approved.
 
 ## Local upgrade result
 
-- Runtime: Node.js 24.14.0 LTS
+- Runtime: Node.js 24.18.0
 - Generator: Hexo 8.1.2
 - Theme: NexT 8.28.0 on the nested theme branch `local/hexo8-upgrade`
-- Clean install: `npm ci --registry=https://registry.npmjs.org`
-- Build: 81 generated files; content processing completes in about one second
+- Clean install: `pnpm install --frozen-lockfile`
+- The site pins highlight.js for NexT's legacy code-block CSS. hexo-util
+  ships its language alias table, so its install script is disabled.
 - Route comparison: 40 legacy HTML routes are retained; the obsolete LeanCloud
   `/tools/submit/` page is intentionally replaced by authenticated
   `/admin/nikki/` management.
 - Static validation: no missing local targets or unrendered Hexo tags
-- Production dependency audit: 0 known vulnerabilities
+- 2026-12-16: npm to pnpm reduced 40 distinct advisory IDs to 37. A separate
+  dependency refresh (including cross-spawn 7.1.2 and js-yaml 4.3.2) reduced
+  that to five: css-what, glob and katex. No critical or high findings remained.
 
 The abandoned network-fetching `hexo-tag-blog-card` and vulnerable
 `hexo-filter-emoji` packages were replaced by local compatibility scripts.
@@ -45,10 +47,10 @@ supported without performing network requests during the build.
 Run locally with the pinned Node version:
 
 ```powershell
-npm ci
-npm run build
-npm run validate
-npm run server
+fnm exec --using=24.18.0 -- pnpm.cmd install --frozen-lockfile --registry=https://registry.npmjs.org
+fnm exec --using=24.18.0 -- pnpm.cmd run build
+fnm exec --using=24.18.0 -- pnpm.cmd run validate
+fnm exec --using=24.18.0 -- pnpm.cmd run server
 ```
 
 The preview server is intentionally bound to `127.0.0.1`.
@@ -71,9 +73,9 @@ The preview server is intentionally bound to `127.0.0.1`.
   Six legacy comments were imported and verified; the old LeanCloud app is no
   longer required for live comments.
 - The Artitalk replacement is developed as the independent Momentide project
-  under `../projects/momentide/`. Version 0.1.0 is vendored under
-  `source/vendor/momentide/0.1.0/`; `/shuoshuo/` points to the local backend
-  and Cloudflare's public test site key until production acceptance.
+  under `../projects/momentide/`. Version 0.1.1 is vendored under
+  `source/vendor/momentide/0.1.1/`; `/shuoshuo/` uses local services on loopback only.
+  Waline uses the locked UMD client and CSS from the site generator, not the old v2 CDN.
 - The independently implemented shared API lives at `../projects/blog-api/`.
 - The production API is deployed at `https://blog-api-mu-drab.vercel.app`;
   local previews now exercise this endpoint with exact-origin CORS.

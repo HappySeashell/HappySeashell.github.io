@@ -117,8 +117,11 @@ lazyload: true
 waline:
   enable: true
   serverURL: https://blog-comment-alpha.vercel.app/
+  libUrl: /vendor/waline/3.17.0/waline.umd.js
+  cssUrl: /vendor/waline/3.17.0/waline.css
   placeholder: '就差你的评论了~'
   avatar: identicon
+  dark: auto
   meta: [nick, mail, link]
   pageSize: 10
   lang: zh-CN
