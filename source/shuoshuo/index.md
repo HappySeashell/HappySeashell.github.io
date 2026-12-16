@@ -4,8 +4,8 @@ date: 2021-09-02 12:02:02
 comments: false
 description: 记录日常片段与随想
 ---
-<link rel="stylesheet" href="/vendor/momentide/0.1.0/artitalk.min.css">
-<script src="/vendor/momentide/0.1.0/artitalk.min.js"></script>
+<link rel="stylesheet" href="/vendor/momentide/0.1.1/artitalk.min.css">
+<script src="/vendor/momentide/0.1.1/artitalk.min.js"></script>
 <div id="artitalk_main"></div>
 <script>
 const isLocalPreview = ['localhost', '127.0.0.1'].includes(window.location.hostname);

@@ -8,8 +8,7 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
 
 env:
   TZ: Asia/Shanghai
@@ -27,24 +26,29 @@ jobs:
         with:
           submodules: recursive
 
+      - uses: pnpm/action-setup@v6
+
       - name: Use Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 24
-          cache: npm
+          node-version-file: .node-version
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build site
-        run: npm run build
+        env:
+          WALINE_SITE_KEY: ${{ vars.WALINE_SITE_KEY }}
+          WALINE_PRODUCTION: 'true'
+        run: |
+          [[ "$WALINE_SITE_KEY" =~ ^0x[A-Za-z0-9_-]+$ ]] || { echo "Missing or invalid WALINE_SITE_KEY"; exit 1; }
+          pnpm run build
+          grep -Fq "\"turnstileKey\":\"$WALINE_SITE_KEY\"" public/about/index.html
+          grep -Fq 'https://blog-comment-alpha.vercel.app/' public/about/index.html
 
       - name: Validate generated routes and assets
-        run: npm run validate
-
-      - name: Configure Pages
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/configure-pages@v5
+        run: pnpm run validate
 
       - name: Upload Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -53,6 +57,9 @@ jobs:
           path: public
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
@@ -60,6 +67,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4

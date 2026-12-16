@@ -5,19 +5,18 @@
   "engines": {
     "node": ">=24 <25"
   },
-  "overrides": {
-    "js-yaml": "4.3.1"
-  },
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "build": "hexo generate",
     "clean": "hexo clean",
     "server": "hexo server -i 127.0.0.1",
-    "validate": "node tools/validate-site.mjs"
+    "validate": "node tools/validate-site.mjs && node --test tools/security.test.mjs"
   },
   "hexo": {
     "version": "8.1.2"
   },
   "dependencies": {
+    "@waline/client": "3.17.0",
     "@waline/hexo-next": "3.0.1",
     "hexo": "8.1.2",
     "hexo-generator-archive": "^2.0.0",
@@ -31,6 +30,7 @@
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
     "hexo-tag-echarts3": "^1.1.2",
-    "hexo-tag-embed": "^1.0.0"
+    "hexo-tag-embed": "^1.0.0",
+    "highlight.js": "10.7.3"
   }
 }
